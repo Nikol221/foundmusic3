@@ -1,0 +1,3805 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>🎧 FoundMusic V3</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:"Poppins",sans-serif;
+}
+
+html{
+background:#f8d7ff;
+}
+
+body{
+
+background:
+linear-gradient(
+135deg,
+#ffe5f4,
+#f8d7ff,
+#ffe9f8
+);
+
+background-attachment: fixed;
+
+min-height:100vh;
+
+color:#222;
+
+}
+
+header{
+
+padding:60px 20px;
+
+text-align:center;
+}
+
+.logo{
+
+font-size:70px;
+font-weight:800;
+
+color:#7a4a68;
+
+-webkit-text-fill-color:#7a4a68;
+
+}
+
+font-size:70px;
+font-weight:800;
+
+background:
+linear-gradient(
+90deg,
+#ff4fa0,
+#a64dff
+);
+
+-webkit-background-clip:text;
+-webkit-text-fill-color:transparent;
+}
+
+.subtitle{
+
+margin-top:10px;
+font-size:18px;
+
+opacity:.8;
+}
+
+.hero{
+
+max-width:1200px;
+
+margin:auto;
+
+padding:30px;
+
+display:flex;
+align-items:center;
+justify-content:space-between;
+
+gap:20px;
+
+background:
+rgba(255,255,255,.5);
+
+backdrop-filter:blur(20px);
+
+border-radius:30px;
+
+box-shadow:
+0 10px 30px rgba(0,0,0,.1);
+}
+
+.heroArtist{
+
+font-size:32px;
+font-weight:700;
+color:#ff4fa0;
+}
+
+.hero button{
+
+margin-top:15px;
+
+padding:12px 20px;
+
+border:none;
+border-radius:20px;
+
+background:
+linear-gradient(
+90deg,
+#ff4fa0,
+#c84dff
+);
+
+color:white;
+
+cursor:pointer;
+font-weight:700;
+}
+
+.searchArea{
+
+max-width:1200px;
+margin:auto;
+
+padding:20px;
+}
+
+.search{
+
+width:100%;
+
+padding:18px;
+
+border:none;
+
+border-radius:50px;
+
+font-size:16px;
+
+box-shadow:
+0 8px 25px rgba(0,0,0,.08);
+}
+
+.filters{
+
+display:flex;
+
+justify-content:center;
+
+flex-wrap:wrap;
+
+gap:10px;
+
+padding:20px;
+}
+
+.filters button{
+
+padding:12px 18px;
+
+border:none;
+
+border-radius:30px;
+
+background:white;
+
+cursor:pointer;
+
+font-weight:600;
+}
+
+.filters button:hover{
+transform:translateY(-2px);
+}
+
+.profile{
+
+max-width:1200px;
+
+margin:20px auto;
+
+padding:30px;
+
+background:white;
+
+border-radius:30px;
+
+display:none;
+
+box-shadow:
+0 10px 25px rgba(0,0,0,.08);
+}
+
+.grid{
+display:grid;
+grid-template-columns:repeat(4,1fr);
+justify-content:center;
+gap:25px;
+padding:20px;
+width:100%;
+max-width:1200px;
+margin: 0 auto;
+box-sizing: border-box;
+}
+
+.card{
+
+width:100%;
+max-width:none
+
+background:white;
+
+border-radius:25px;
+
+overflow:hidden;
+
+box-shadow:
+0 10px 25px rgba(0,0,0,.1);
+
+transition:.25s;
+}
+
+.card:hover{
+
+transform:
+translateY(-5px);
+}
+
+.card img{
+
+width:100%;
+height:220px;
+
+object-fit:cover;
+}
+
+.cardContent{
+padding:20px;
+}
+
+.card h3{
+color:#ff4fa0;
+}
+
+.card button{
+
+width:100%;
+
+margin-top:12px;
+
+padding:10px;
+
+border:none;
+
+border-radius:15px;
+
+background:
+linear-gradient(
+90deg,
+#ff4fa0,
+#c84dff
+);
+
+color:white;
+
+cursor:pointer;
+}
+
+.authors{
+text-align:center;
+padding:20px;
+}
+
+.nikolBtn{
+
+padding:12px 20px;
+margin:5px;
+
+border:none;
+border-radius:20px;
+
+cursor:pointer;
+
+font-weight:700;
+color:white;
+
+background:
+linear-gradient(
+90deg,
+#8b5cf6,
+#c084fc
+);
+
+}
+
+.zoeBtn{
+
+padding:12px 20px;
+margin:5px;
+
+border:none;
+border-radius:20px;
+
+cursor:pointer;
+
+font-weight:700;
+color:white;
+
+background:
+linear-gradient(
+90deg,
+#2563eb,
+#60a5fa
+);
+
+}
+
+footer{
+
+padding:40px;
+
+text-align:center;
+
+opacity:.75;
+}
+
+</style>
+</head>
+
+<body>
+
+<header>
+
+<div class="logo">
+🎧 FoundMusic
+</div>
+
+<div class="subtitle">
+Find your next favourite artist
+</div>
+
+</header>
+
+<section class="hero">
+
+<div>
+
+<h2>Doporučený interpret dne</h2>
+
+<div
+id="featuredArtist"
+class="heroArtist">
+
+Taylor Swift
+
+</div>
+
+<button onclick="randomArtist()">
+🎲 Doporuč jiného
+</button>
+
+</div>
+
+</section>
+
+<div class="searchArea">
+
+<input
+id="searchInput"
+class="search"
+placeholder="🔍 Vyhledej interpreta..."
+>
+
+</div>
+
+<div class="filters">
+
+<button onclick="filterGenre('all')">✨ All</button>
+<button onclick="filterGenre('Pop')">🎵 Pop</button>
+<button onclick="filterGenre('Rap')">🎤 Rap</button>
+<button onclick="filterGenre('Rock')">🎸 Rock</button>
+<button onclick="filterGenre('EDM')">🎼 EDM</button>
+<button onclick="filterGenre('R&B')">🎧 R&B</button>
+<button onclick="filterGenre('K-Pop')">🎶 K‑Pop</button>
+<button onclick="filterGenre('Indie')">🪕 Indie</button>
+<button onclick="filterGenre('Latin')">🌴 Latin</button>
+<button class="filter-btn" onclick="showFavorites()">
+❤️ Oblíbení
+</button>
+
+</div>
+
+<div id="profile" class="profile"></div>
+
+<div id="artistsGrid" class="grid"></div>
+
+<script>
+
+const artists = [
+
+{
+name: "Taylor Swift",
+genre: "Pop",
+image: "images/taylor-swift.jpg",
+spotify: "https://open.spotify.com/artist/06HL4z0CvFAxyc27GXpf02",
+youtube: "https://www.youtube.com/@TaylorSwift",
+songs: [
+"Cruel Summer",
+"Blank Space",
+"Anti-Hero"
+],
+similar: [
+"Olivia Rodrigo",
+"Sabrina Carpenter",
+"Gracie Abrams" 
+]
+},
+
+{
+name: "Olivia Rodrigo",
+genre: "Pop",
+image: "images/olivia-rodrigo.jpg",
+spotify: "https://open.spotify.com/artist/1McMsnEElThX1knmY4oliG",
+youtube: "https://www.youtube.com/@OliviaRodrigo",
+songs: [
+"drivers license",
+"vampire",
+"good 4 u"
+],
+similar: [
+"Taylor Swift",
+"Conan Gray",
+"Gracie Abrams"
+]
+},
+
+{
+name: "Billie Eilish",
+genre: "Pop",
+image: "images/billie-elish.jpg",
+spotify: "https://open.spotify.com/artist/6qqNVTkY8uBg9cP3Jd7DAH",
+youtube: "https://www.youtube.com/@BillieEilish",
+songs: [
+"bad guy",
+"lovely",
+"BIRDS OF A FEATHER"
+],
+similar: [
+"Olivia Rodrigo",
+"Lorde",
+"Lana Del Rey"
+]
+},
+
+{
+name: "Ariana Grande",
+genre: "Pop",
+image: "images/ariana-grande.jpg",
+spotify: "https://open.spotify.com/artist/66CXWjxzNUsdJxJ2JdwvnR",
+youtube: "https://www.youtube.com/@ArianaGrande",
+songs: [
+"7 rings",
+"thank u, next",
+"we can't be friends"
+],
+similar: [
+"Dua Lipa",
+"Sabrina Carpenter",
+"Selena Gomez"
+]
+},
+
+{
+name: "Sabrina Carpenter",
+genre: "Pop",
+image: "images/sabrina-carpenter.jpg",
+spotify: "https://open.spotify.com/artist/74KM79TiuVKeVCqs8QtB0B",
+youtube: "https://www.youtube.com/@SabrinaCarpenter",
+songs: [
+"Espresso",
+"Please Please Please",
+"Feather"
+],
+similar: [
+"Olivia Rodrigo",
+"Tate McRae",
+"Ariana Grande"
+]
+},
+
+{
+name: "Dua Lipa",
+genre: "Pop",
+image: "images/dua-lipa.jpg",
+spotify: "https://open.spotify.com/artist/6M2wZ9GZgrQXHCFfjv46we",
+youtube: "https://www.youtube.com/@Dualipa",
+songs: [
+"Levitating",
+"Houdini",
+"Don't Start Now"
+],
+similar: [
+"Ava Max",
+"Ariana Grande",
+"Zara Larsson"
+]
+},
+
+{
+name: "The Weeknd",
+genre: "R&B",
+image: "images/the-weekend.jpg",
+spotify: "https://open.spotify.com/artist/1Xyo4u8uXC1ZmMpatF05PJ",
+youtube: "https://www.youtube.com/@TheWeeknd",
+songs: [
+"Blinding Lights",
+"Starboy",
+"Save Your Tears"
+],
+similar: [
+"Drake",
+"Post Malone",
+"SZA"
+]
+},
+
+{
+name: "Drake",
+genre: "Rap",
+image: "images/dra-ke.jpg",
+spotify: "https://open.spotify.com/artist/3TVXtAsR1Inumwj472S9r4",
+youtube: "https://www.youtube.com/@DrakeOfficial",
+songs: [
+"God's Plan",
+"One Dance",
+"Hotline Bling"
+],
+similar: [
+"Future",
+"21 Savage",
+"Travis Scott"
+]
+},
+
+{
+name: "Eminem",
+genre: "Rap",
+image: "images/emi-nem.jpg",
+spotify: "https://open.spotify.com/artist/7dGJo4pcD2V6oG8kP0tJRR",
+youtube: "https://www.youtube.com/@Eminem",
+songs: [
+"Lose Yourself",
+"Without Me",
+"Mockingbird"
+],
+similar: [
+"50 Cent",
+"Dr. Dre",
+"Royce da 5'9"
+]
+},
+
+{
+name: "Imagine Dragons",
+genre: "Rock",
+image: "images/imagine-dragons.jpg",
+spotify: "https://open.spotify.com/artist/53XhwfbYqKCa1cC15pYq2q",
+youtube: "https://www.youtube.com/@ImagineDragons",
+songs: [
+"Believer",
+"Thunder",
+"Demons"
+],
+similar: [
+"OneRepublic",
+"Coldplay",
+"X Ambassadors"
+]
+},
+
+{
+name: "Coldplay",
+genre: "Rock",
+image: "images/cold-play.jpg",
+spotify: "https://open.spotify.com/artist/4gzpq5DPGxSnKTe4SA8HAU",
+youtube: "https://www.youtube.com/@coldplay",
+songs: [
+"Viva La Vida",
+"Yellow",
+"Fix You"
+],
+similar: [
+"Imagine Dragons",
+"OneRepublic",
+"Keane"
+]
+},
+
+{
+name: "Linkin Park",
+genre: "Rock",
+image: "images/linkin-park.jpg",
+spotify: "https://open.spotify.com/artist/6XyY86QOPPrYVGvF9ch6wz",
+youtube: "https://www.youtube.com/@LinkinPark",
+songs: [
+"Numb",
+"In The End",
+"Faint"
+],
+similar: [
+"Papa Roach",
+"Three Days Grace",
+"Breaking Benjamin"
+]
+},
+
+{
+name: "Queen",
+genre: "Rock",
+image: "images/quee-n.jpg",
+spotify: "https://open.spotify.com/artist/1dfeR4HaWDbWqFHLkxsg1d",
+youtube: "https://www.youtube.com/@QueenOfficial",
+songs: [
+"Bohemian Rhapsody",
+"Don't Stop Me Now",
+"We Will Rock You"
+],
+similar: [
+"The Beatles",
+"AC/DC",
+"David Bowie"
+]
+},
+
+{
+name: "David Guetta",
+genre: "EDM",
+image: "images/david-guetta.jpg",
+spotify: "https://open.spotify.com/artist/1Cs0zKBU1kc0i8ypK3B9ai",
+youtube: "https://www.youtube.com/@DavidGuetta",
+songs: [
+"Titanium",
+"I'm Good",
+"Memories"
+],
+similar: [
+"Martin Garrix",
+"Calvin Harris",
+"Tiesto"
+]
+},
+
+{
+name: "Martin Garrix",
+genre: "EDM",
+image: "images/martin-garrix.jpg",
+spotify: "https://open.spotify.com/artist/60d24wfXkVzDSfLS6hyCjZ",
+youtube: "https://www.youtube.com/@MartinGarrix",
+songs: [
+"Animals",
+"High On Life",
+"Scared To Be Lonely"
+],
+similar: [
+"David Guetta",
+"Kygo",
+"Alan Walker"
+]
+},
+
+{
+name: "Alan Walker",
+genre: "EDM",
+image: "images/alan-walker.jpg",
+spotify: "https://open.spotify.com/artist/7vk5e3vY1uw9plTHJAMwjN",
+youtube: "https://www.youtube.com/@Alanwalkermusic",
+songs: [
+"Faded",
+"Alone",
+"Darkside"
+],
+similar: [
+"Martin Garrix",
+"Kygo",
+"Marshmello"
+]
+},
+{
+name: "Tate McRae",
+genre: "Pop",
+image: "images/tate-mcrae.jpg",
+spotify: "https://open.spotify.com/artist/45dkTj5sMRSjrmBSBeiHym",
+youtube: "https://www.youtube.com/@TateMcRae",
+songs: [
+"greedy",
+"you broke me first",
+"Sports Car"
+],
+similar: [
+"Sabrina Carpenter",
+"Olivia Rodrigo",
+"Madison Beer"
+]
+},
+
+{
+name: "Gracie Abrams",
+genre: "Pop",
+image: "images/gracie-abrams.jpg",
+spotify: "https://open.spotify.com/artist/4tuJ0bMpJh08umKkEXKUI5",
+youtube: "https://www.youtube.com/@GracieAbrams",
+songs: [
+"That's So True",
+"Close To You",
+"I Love You, I'm Sorry"
+],
+similar: [
+"Taylor Swift",
+"Olivia Rodrigo",
+"Conan Gray"
+]
+},
+
+{
+name: "Conan Gray",
+genre: "Pop",
+image: "images/conan-gray.jpg",
+spotify: "https://open.spotify.com/artist/4Uc8Dsxct0oMqx0P6i60ea",
+youtube: "https://www.youtube.com/@ConanGray",
+songs: [
+"Heather",
+"Maniac",
+"People Watching"
+],
+similar: [
+"Olivia Rodrigo",
+"Gracie Abrams",
+"Melanie Martinez"
+]
+},
+
+{
+name: "Madison Beer",
+genre: "Pop",
+image: "images/madison-beer.jpg",
+spotify: "https://open.spotify.com/artist/2kRfqPViCqYdSGhYSM9R0Q",
+youtube: "https://www.youtube.com/@MadisonBeer",
+songs: [
+"Make You Mine",
+"Selfish",
+"Reckless"
+],
+similar: [
+"Tate McRae",
+"Ariana Grande",
+"Sabrina Carpenter"
+]
+},
+
+{
+name: "Ava Max",
+genre: "Pop",
+image: "images/ava-max.jpg",
+spotify: "https://open.spotify.com/artist/4npEfmQ6YuiwW1GpUmaq3F",
+youtube: "https://www.youtube.com/@AvaMax",
+songs: [
+"Sweet But Psycho",
+"Kings & Queens",
+"My Head & My Heart"
+],
+similar: [
+"Dua Lipa",
+"Zara Larsson",
+"Bebe Rexha"
+]
+},
+
+{
+name: "Zara Larsson",
+genre: "Pop",
+image: "images/zaralarsson.jpg",
+spotify: "https://open.spotify.com/artist/1Xylc3o4UrD53lo9CvFvVg",
+youtube: "https://www.youtube.com/@ZaraLarsson",
+songs: [
+"Lush Life",
+"Symphony",
+"Can't Tame Her"
+],
+similar: [
+"Ava Max",
+"Dua Lipa",
+"Anne-Marie"
+]
+},
+
+{
+name: "Selena Gomez",
+genre: "Pop",
+image: "images/selena-gomez.jpg",
+spotify: "https://open.spotify.com/artist/0C8ZW7ezQVs4URX5aX7Kqx",
+youtube: "https://www.youtube.com/@SelenaGomez",
+songs: [
+"Calm Down",
+"Single Soon",
+"Lose You To Love Me"
+],
+similar: [
+"Ariana Grande",
+"Demi Lovato",
+"Taylor Swift"
+]
+},
+
+{
+name: "Bruno Mars",
+genre: "Pop",
+image: "images/bruno-mars.jpg",
+spotify: "https://open.spotify.com/artist/0du5cEVh5yTK9QJze8zA0C",
+youtube: "https://www.youtube.com/@BrunoMars",
+songs: [
+"24K Magic",
+"That's What I Like",
+"Just The Way You Are"
+],
+similar: [
+"Ed Sheeran",
+"The Weeknd",
+"Silk Sonic"
+]
+},
+
+{
+name: "Nicki Minaj",
+genre: "Rap",
+image: "images/nicki-minaj.jpg",
+spotify: "https://open.spotify.com/artist/0hCNtLu0JehylgoiP8L4Gh",
+youtube: "https://www.youtube.com/@NickiMinajAtVEVO",
+songs: [
+"Super Bass",
+"Starships",
+"Anaconda"
+],
+similar: [
+"Cardi B",
+"Doja Cat",
+"Megan Thee Stallion"
+]
+},
+
+{
+name: "Cardi B",
+genre: "Rap",
+image: "images/cardi-b.jpg",
+spotify: "https://open.spotify.com/artist/4kYSro6naA4h99UJvo89HB",
+youtube: "https://www.youtube.com/@CardiB",
+songs: [
+"Bodak Yellow",
+"I Like It",
+"WAP"
+],
+similar: [
+"Nicki Minaj",
+"Doja Cat",
+"Latto"
+]
+},
+{
+name: "SZA",
+genre: "R&B",
+image: "images/sz-a.jpg",
+spotify: "https://open.spotify.com/artist/7tYKF4w9nC0nq9CsPZTHyP",
+youtube: "https://www.youtube.com/@sza",
+songs: [
+"Kill Bill",
+"Snooze",
+"Saturn"
+],
+similar: [
+"The Weeknd",
+"Summer Walker",
+"Jhene Aiko"
+]
+},
+
+{
+name: "Frank Ocean",
+genre: "R&B",
+image: "images/frank-ocean.jpg",
+spotify: "https://open.spotify.com/artist/2h93pZq0e7k5yf4dywlkpM",
+youtube: "https://www.youtube.com/@blonded",
+songs: [
+"Thinkin Bout You",
+"Pink + White",
+"Lost"
+],
+similar: [
+"Tyler, The Creator",
+"SZA",
+"Daniel Caesar"
+]
+},
+
+{
+name: "Lana Del Rey",
+genre: "Pop",
+image: "images/lanadel-ray.jpg",
+spotify: "https://open.spotify.com/artist/00FQb4jTyendYWaN8pK0wa",
+youtube: "https://www.youtube.com/@LanaDelRey",
+songs: [
+"Summertime Sadness",
+"Young And Beautiful",
+"Video Games"
+],
+similar: [
+"Billie Eilish",
+"Lorde",
+"Mitski"
+]
+},
+
+{
+name: "Lorde",
+genre: "Pop",
+image: "images/lor-de.jpg",
+spotify: "https://open.spotify.com/artist/163tK9Wjr9P9DmM0AVK7lm",
+youtube: "https://www.youtube.com/@lorde",
+songs: [
+"Royals",
+"Team",
+"Green Light"
+],
+similar: [
+"Lana Del Rey",
+"Billie Eilish",
+"Mitski"
+]
+},
+
+{
+name: "Mitski",
+genre: "Indie",
+image: "images/mitski.jpg",
+spotify: "https://open.spotify.com/artist/2uYWxilOVlUdk4oV9DvwqK",
+youtube: "https://www.youtube.com/@mitskileaks",
+songs: [
+"My Love Mine All Mine",
+"Nobody",
+"First Love / Late Spring"
+],
+similar: [
+"Lana Del Rey",
+"Phoebe Bridgers",
+"Lorde"
+]
+},
+
+{
+name: "Phoebe Bridgers",
+genre: "Indie",
+image: "images/phoebe-bridgers.jpg",
+spotify: "https://open.spotify.com/artist/1r1uxoy19fzMxunt3ONAkG",
+youtube: "https://www.youtube.com/@phoebebridgers",
+songs: [
+"Motion Sickness",
+"Kyoto",
+"Scott Street"
+],
+similar: [
+"Mitski",
+"Lucy Dacus",
+"Boygenius"
+]
+},
+
+{
+name: "Bad Bunny",
+genre: "Latin",
+image: "images/bad-bunny.jpg",
+spotify: "https://open.spotify.com/artist/4q3ewBCX7sLwd24euuV69X",
+youtube: "https://www.youtube.com/@BadBunnyPR",
+songs: [
+"MONACO",
+"Tití Me Preguntó",
+"DÁKITI"
+],
+similar: [
+"J Balvin",
+"Karol G",
+"Rauw Alejandro"
+]
+},
+
+{
+name: "Karol G",
+genre: "Latin",
+image: "images/karol-g.jpg",
+spotify: "https://open.spotify.com/artist/790FomKkXshlbRYZFtlgla",
+youtube: "https://www.youtube.com/@KarolG",
+songs: [
+"PROVENZA",
+"TQG",
+"Si Antes Te Hubiera Conocido"
+],
+similar: [
+"Shakira",
+"Bad Bunny",
+"Becky G"
+]
+},
+
+{
+name: "Shakira",
+genre: "Latin",
+image: "images/sha-kira.jpg",
+spotify: "https://open.spotify.com/artist/0EmeFodog0BfCgMzAIvKQp",
+youtube: "https://www.youtube.com/@shakira",
+songs: [
+"Hips Don't Lie",
+"Waka Waka",
+"Whenever Wherever"
+],
+similar: [
+"Karol G",
+"Jennifer Lopez",
+"Maluma"
+]
+},
+
+{
+name: "J Balvin",
+genre: "Latin",
+image: "images/j-balvin.jpg",
+spotify: "https://open.spotify.com/artist/1vyhD5VmyZ7KMfW5gqLgo5",
+youtube: "https://www.youtube.com/@jbalvin",
+songs: [
+"Mi Gente",
+"LA CANCIÓN",
+"Ginza"
+],
+similar: [
+"Bad Bunny",
+"Maluma",
+"Karol G"
+]
+},
+
+{
+name: "Marshmello",
+genre: "EDM",
+image: "images/marshmello.jpg",
+spotify: "https://open.spotify.com/artist/64KEffDW9EtZ1y2vBYgq8T",
+youtube: "https://www.youtube.com/@Marshmello",
+songs: [
+"Alone",
+"Happier",
+"Friends"
+],
+similar: [
+"Alan Walker",
+"Martin Garrix",
+"Kygo"
+]
+},
+
+{
+name: "Kygo",
+genre: "EDM",
+image: "images/ky-go.jpg",
+spotify: "https://open.spotify.com/artist/23fqKkggKUBHNkbKtXEls4",
+youtube: "https://www.youtube.com/@KygoMusic",
+songs: [
+"Firestone",
+"Stole The Show",
+"It Ain't Me"
+],
+similar: [
+"Alan Walker",
+"Calvin Harris",
+"Martin Garrix"
+]
+},
+
+{
+name: "Calvin Harris",
+genre: "EDM",
+image: "images/calvin-harris.jpg",
+spotify: "https://open.spotify.com/artist/7CajNmpbOovFoOoasH2HaY",
+youtube: "https://www.youtube.com/@CalvinHarris",
+songs: [
+"Summer",
+"Feel So Close",
+"One Kiss"
+],
+similar: [
+"David Guetta",
+"Kygo",
+"Tiësto"
+]
+},
+{
+name: "Kendrick Lamar",
+genre: "Rap",
+image: "images/kendrick-lamar.jpg",
+spotify: "https://open.spotify.com/artist/2YZyLoL8N0Wb9xBt1NhZWg",
+youtube: "https://www.youtube.com/@KendrickLamar",
+songs: [
+"HUMBLE.",
+"Not Like Us",
+"Money Trees"
+],
+similar: [
+"J. Cole",
+"Drake",
+"Tyler, The Creator"
+]
+},
+
+{
+name: "J. Cole",
+genre: "Rap",
+image: "images/j-cole.jpg",
+spotify: "https://open.spotify.com/artist/6l3HvQ5sa6mXTsMTB19rO5",
+youtube: "https://www.youtube.com/@JColeMusic",
+songs: [
+"No Role Modelz",
+"MIDDLE CHILD",
+"Power Trip"
+],
+similar: [
+"Kendrick Lamar",
+"Drake",
+"Bas"
+]
+},
+
+{
+name: "Future",
+genre: "Rap",
+image: "images/future.jpg",
+spotify: "https://open.spotify.com/artist/1RyvyyTE3xzB2ZywiAwp0i",
+youtube: "https://www.youtube.com/@FutureVEVO",
+songs: [
+"Mask Off",
+"WAIT FOR U",
+"Life Is Good"
+],
+similar: [
+"Drake",
+"21 Savage",
+"Lil Baby"
+]
+},
+
+{
+name: "Lil Baby",
+genre: "Rap",
+image: "images/lil-baby.jpg",
+spotify: "https://open.spotify.com/artist/5f7VJjfbwm532GiveGC0ZK",
+youtube: "https://www.youtube.com/@lilbaby",
+songs: [
+"Drip Too Hard",
+"Yes Indeed",
+"My Dawg"
+],
+similar: [
+"Future",
+"21 Savage",
+"Gunna"
+]
+},
+
+{
+name: "Doja Cat",
+genre: "Rap",
+image: "images/doja-cat.jpg",
+spotify: "https://open.spotify.com/artist/5cj0lLjcoR7YOSnhnX0Po5",
+youtube: "https://www.youtube.com/@dojacat",
+songs: [
+"Paint The Town Red",
+"Say So",
+"Kiss Me More"
+],
+similar: [
+"Nicki Minaj",
+"Cardi B",
+"Megan Thee Stallion"
+]
+},
+
+{
+name: "Charlie Puth",
+genre: "Pop",
+image: "images/charlie-puth.jpg",
+spotify: "https://open.spotify.com/artist/6VuMaDnrHyPL1p4EHjYLi7",
+youtube: "https://www.youtube.com/@charlieputh",
+songs: [
+"Attention",
+"We Don't Talk Anymore",
+"Light Switch"
+],
+similar: [
+"Shawn Mendes",
+"Justin Bieber",
+"Alec Benjamin"
+]
+},
+
+{
+name: "Alec Benjamin",
+genre: "Pop",
+image: "images/alec-benjamin.jpg",
+spotify: "https://open.spotify.com/artist/5IH6FPUwQTxPSXurCrcIov",
+youtube: "https://www.youtube.com/@AlecBenjamin",
+songs: [
+"Let Me Down Slowly",
+"Water Fountain",
+"If We Have Each Other"
+],
+similar: [
+"Charlie Puth",
+"Conan Gray",
+"Lauv"
+]
+},
+
+{
+name: "Lauv",
+genre: "Pop",
+image: "images/lau-v.jpg",
+spotify: "https://open.spotify.com/artist/5JZ7CnR6gTvEMKX4g70Amv",
+youtube: "https://www.youtube.com/@lauvsongs",
+songs: [
+"I Like Me Better",
+"Steal The Show",
+"I'm So Tired..."
+],
+similar: [
+"Alec Benjamin",
+"Conan Gray",
+"Troye Sivan"
+]
+},
+
+{
+name: "Green Day",
+genre: "Rock",
+image: "images/green-day.jpg",
+spotify: "https://open.spotify.com/artist/7oPftvlwr6VrsViSDV7fJY",
+youtube: "https://www.youtube.com/@GreenDay",
+songs: [
+"Basket Case",
+"American Idiot",
+"21 Guns"
+],
+similar: [
+"Blink-182",
+"Sum 41",
+"The Offspring"
+]
+},
+
+{
+name: "Nirvana",
+genre: "Rock",
+image: "images/nir-vana.jpg",
+spotify: "https://open.spotify.com/artist/6olE6TJLqED3rqDCT0FyPh",
+youtube: "https://www.youtube.com/@Nirvana",
+songs: [
+"Smells Like Teen Spirit",
+"Come As You Are",
+"Heart-Shaped Box"
+],
+similar: [
+"Foo Fighters",
+"Pearl Jam",
+"Soundgarden"
+]
+},
+
+{
+name: "Metallica",
+genre: "Rock",
+image: "images/metal-lica.jpg",
+spotify: "https://open.spotify.com/artist/2ye2Wgw4gimLv2eAKyk1NB",
+youtube: "https://www.youtube.com/@Metallica",
+songs: [
+"Nothing Else Matters",
+"Master Of Puppets",
+"Enter Sandman"
+],
+similar: [
+"AC/DC",
+"Black Sabbath",
+"Iron Maiden"
+]
+},
+{
+name: "Tyler, The Creator",
+genre: "Rap",
+image: "images/tyler,the-creator.jpg",
+spotify: "https://open.spotify.com/artist/4V8LLVI7PbaPR0K2TGSxFF",
+youtube: "https://www.youtube.com/@GolfMedia",
+songs: [
+"See You Again",
+"EARFQUAKE",
+"WUSYANAME"
+],
+similar: [
+"Frank Ocean",
+"Kendrick Lamar",
+"Childish Gambino"
+]
+},
+
+{
+name: "Childish Gambino",
+genre: "Rap",
+image: "images/childish-gambino.jpg",
+spotify: "https://open.spotify.com/artist/73sIBHcqh3Z3NyqHKZ7FOL",
+youtube: "https://www.youtube.com/@ChildishGambino",
+songs: [
+"Redbone",
+"This Is America",
+"3005"
+],
+similar: [
+"Tyler, The Creator",
+"Kendrick Lamar",
+"Frank Ocean"
+]
+},
+
+{
+name: "Juice WRLD",
+genre: "Rap",
+image: "images/juice-wrld.jpg",
+spotify: "https://open.spotify.com/artist/4MCBfE4596Uoi2O4DtmEMz",
+youtube: "https://www.youtube.com/@JuiceWRLD",
+songs: [
+"Lucid Dreams",
+"Robbery",
+"All Girls Are The Same"
+],
+similar: [
+"Lil Uzi Vert",
+"Trippie Redd",
+"XXXTENTACION"
+]
+},
+
+{
+name: "XXXTENTACION",
+genre: "Rap",
+image: "images/xxx-tentacion.jpg",
+spotify: "https://open.spotify.com/artist/15UsOTVnJzReFVN1VCnxy4",
+youtube: "https://www.youtube.com/@xxxtentacion",
+songs: [
+"SAD!",
+"Moonlight",
+"Jocelyn Flores"
+],
+similar: [
+"Juice WRLD",
+"Trippie Redd",
+"Lil Peep"
+]
+},
+
+{
+name: "Bebe Rexha",
+genre: "Pop",
+image: "images/bebe-rexha.jpg",
+spotify: "https://open.spotify.com/artist/64M6ah0SkkRsnPGtGiRAbb",
+youtube: "https://www.youtube.com/@BebeRexha",
+songs: [
+"I'm Good",
+"Meant To Be",
+"I'm A Mess"
+],
+similar: [
+"Ava Max",
+"Zara Larsson",
+"Anne-Marie"
+]
+},
+
+{
+name: "Anne-Marie",
+genre: "Pop",
+image: "images/anne-marie.jpg",
+spotify: "https://open.spotify.com/artist/1zNqQNIdeOUZHb8zbZRFMX",
+youtube: "https://www.youtube.com/@AnneMarie",
+songs: [
+"2002",
+"FRIENDS",
+"Ciao Adios"
+],
+similar: [
+"Zara Larsson",
+"Ava Max",
+"Bebe Rexha"
+]
+},
+
+{
+name: "Lewis Capaldi",
+genre: "Pop",
+image: "images/lewis-capaldi.jpg",
+spotify: "https://open.spotify.com/artist/4GNC7GD6oZMSxPGyXy4MNB",
+youtube: "https://www.youtube.com/@LewisCapaldi",
+songs: [
+"Someone You Loved",
+"Before You Go",
+"Wish You The Best"
+],
+similar: [
+"Ed Sheeran",
+"James Arthur",
+"Dean Lewis"
+]
+},
+
+{
+name: "James Arthur",
+genre: "Pop",
+image: "images/james-arthur.jpg",
+spotify: "https://open.spotify.com/artist/4IWBUUAFIplrNtaOHcJPRM",
+youtube: "https://www.youtube.com/@JamesArthur",
+songs: [
+"Say You Won't Let Go",
+"Impossible",
+"Can I Be Him"
+],
+similar: [
+"Lewis Capaldi",
+"Ed Sheeran",
+"Dean Lewis"
+]
+},
+
+{
+name: "Dean Lewis",
+genre: "Pop",
+image: "images/dean-lewis.jpg",
+spotify: "https://open.spotify.com/artist/3QSQFmccmX81fWCUSPTS7y",
+youtube: "https://www.youtube.com/@DeanLewis",
+songs: [
+"Be Alright",
+"How Do I Say Goodbye",
+"Half A Man"
+],
+similar: [
+"Lewis Capaldi",
+"James Arthur",
+"Alec Benjamin"
+]
+},
+
+{
+name: "One Direction",
+genre: "Pop",
+image: "images/one-direction.jpg",
+spotify: "https://open.spotify.com/artist/4AK6F7OLvEQ5QYCBNiQWHq",
+youtube: "https://www.youtube.com/@OneDirection",
+songs: [
+"Night Changes",
+"Story Of My Life",
+"What Makes You Beautiful"
+],
+similar: [
+"Harry Styles",
+"Niall Horan",
+"Louis Tomlinson"
+]
+},
+
+{
+name: "Niall Horan",
+genre: "Pop",
+image: "images/niall-horan.jpg",
+spotify: "https://open.spotify.com/artist/2FXC3k01G6Gw61bmprjgqS",
+youtube: "https://www.youtube.com/@NiallHoran",
+songs: [
+"Slow Hands",
+"Heaven",
+"This Town"
+],
+similar: [
+"Harry Styles",
+"Shawn Mendes",
+"One Direction"
+]
+},
+
+{
+name: "Louis Tomlinson",
+genre: "Pop",
+image: "images/louistomlinson.jpg",
+spotify: "https://open.spotify.com/artist/57WHJIHrjOE3iAxpihhMnp",
+youtube: "https://www.youtube.com/@LouisTomlinson",
+songs: [
+"Back To You",
+"Just Hold On",
+"Silver Tongues"
+],
+similar: [
+"Niall Horan",
+"Harry Styles",
+"One Direction"
+]
+},
+
+{
+name: "BLACKPINK",
+genre: "K-Pop",
+image: "images/black-pink.jpg",
+spotify: "https://open.spotify.com/artist/41MozSoPIsD1dJM0CLPjZF",
+youtube: "https://www.youtube.com/@BLACKPINK",
+songs: [
+"Pink Venom",
+"How You Like That",
+"DDU-DU DDU-DU"
+],
+similar: [
+"TWICE",
+"aespa",
+"NewJeans"
+]
+},
+{
+name: "BTS",
+genre: "K-Pop",
+image: "images/bt-s.jpg",
+spotify: "https://open.spotify.com/artist/3Nrfpe0tUJi4K4DXYWgMUX",
+youtube: "https://www.youtube.com/@BTS",
+songs: [
+"Dynamite",
+"Butter",
+"Boy With Luv"
+],
+similar: [
+"TXT",
+"ENHYPEN",
+"Stray Kids"
+]
+},
+
+{
+name: "Stray Kids",
+genre: "K-Pop",
+image: "images/stray-kids.jpg",
+spotify: "https://open.spotify.com/artist/2dIgFjalVxs4ThymZ67YCE",
+youtube: "https://www.youtube.com/@StrayKids",
+songs: [
+"MANIAC",
+"God's Menu",
+"Chk Chk Boom"
+],
+similar: [
+"BTS",
+"ATEEZ",
+"ENHYPEN"
+]
+},
+
+{
+name: "Rosé",
+genre: "K-Pop",
+image: "images/rose.jpg",
+spotify: "https://open.spotify.com/artist/3eVa5w3URK5duf6eyVDbu9",
+youtube: "https://www.youtube.com/@roses_are_rosie",
+songs: [
+"APT.",
+"On The Ground",
+"Gone"
+],
+
+similar: [
+"BLACKPINK",
+"Jennie",
+"Lisa"
+]
+},
+
+{
+name: "NewJeans",
+genre: "K-Pop",
+image: "images/new-jeans.jpg",
+spotify: "https://open.spotify.com/artist/6HvZYsbFfjnjFrWF950C9d",
+youtube: "https://www.youtube.com/@NewJeans_official",
+songs: [
+"Super Shy",
+"OMG",
+"Ditto"
+],
+similar: [
+"IVE",
+"aespa",
+"LE SSERAFIM"
+]
+},
+
+{
+name: "aespa",
+genre: "K-Pop",
+image: "images/aes-pa.jpg",
+spotify: "https://open.spotify.com/artist/6YVMFz59CuY7ngCxTxjpxE",
+youtube: "https://www.youtube.com/@aespa",
+songs: [
+"Supernova",
+"Drama",
+"Next Level"
+],
+similar: [
+"NewJeans",
+"IVE",
+"BLACKPINK"
+]
+},
+
+{
+name: "TXT",
+genre: "K-Pop",
+image: "images/tx-t.jpg",
+spotify: "https://open.spotify.com/artist/0ghlgldX5Dd6720Q3qFyQB",
+youtube: "https://www.youtube.com/@TXT_bighit",
+songs: [
+"Sugar Rush Ride",
+"LO$ER=LO♡ER",
+"Blue Hour"
+],
+similar: [
+"BTS",
+"ENHYPEN",
+"Stray Kids"
+]
+},
+
+{
+name: "ENHYPEN",
+genre: "K-Pop",
+image: "images/enhy-pen.jpg",
+spotify: "https://open.spotify.com/artist/5t5FqBwTcgKTaWmfEbwQY9",
+youtube: "https://www.youtube.com/@ENHYPENOFFICIAL",
+songs: [
+"Bite Me",
+"XO",
+"Drunk-Dazed"
+],
+similar: [
+"TXT",
+"Stray Kids",
+"BTS"
+]
+},
+
+{
+name: "ITZY",
+genre: "K-Pop",
+image: "images/itzy.jpg",
+spotify: "https://open.spotify.com/artist/2KC9Qb60EaY0kW4eH68vr3",
+youtube: "https://www.youtube.com/@ITZY",
+songs: [
+"WANNABE",
+"CAKE",
+"DALLA DALLA"
+],
+similar: [
+"IVE",
+"aespa",
+"TWICE"
+]
+},
+
+{
+name: "Red Velvet",
+genre: "K-Pop",
+image: "images/red-velvet.jpg",
+spotify: "https://open.spotify.com/artist/1z4g3DjTBBZKhvAroFlhOM",
+youtube: "https://www.youtube.com/@RedVelvet",
+songs: [
+"Psycho",
+"Bad Boy",
+"Feel My Rhythm"
+],
+similar: [
+"TWICE",
+"aespa",
+"ITZY"
+]
+},
+
+{
+name: "ATEEZ",
+genre: "K-Pop",
+image: "images/ate-ez.jpg",
+spotify: "https://open.spotify.com/artist/68KmkJeZGfwe1OUaivBa2L",
+youtube: "https://www.youtube.com/@ATEEZofficial",
+songs: [
+"BOUNCY",
+"WONDERLAND",
+"Crazy Form"
+],
+similar: [
+"Stray Kids",
+"BTS",
+"ENHYPEN"
+]
+},
+
+{
+name: "Avicii",
+genre: "EDM",
+image: "images/avi-cii.jpg",
+spotify: "https://open.spotify.com/artist/1vCWHaC5f2uS3yhpwWbIA6",
+youtube: "https://www.youtube.com/@avicii",
+songs: [
+"Wake Me Up",
+"The Nights",
+"Levels"
+],
+similar: [
+"Martin Garrix",
+"Kygo",
+"Alesso"
+]
+},
+
+{
+name: "Tiësto",
+genre: "EDM",
+image: "images/tie-sto.jpg",
+spotify: "https://open.spotify.com/artist/2o5jDhtHVPhrJdv3cEQ99Z",
+youtube: "https://www.youtube.com/@tiesto",
+songs: [
+"The Business",
+"Red Lights",
+"Jackie Chan"
+],
+similar: [
+"David Guetta",
+"Calvin Harris",
+"Martin Garrix"
+]
+},
+
+{
+name: "Swedish House Mafia",
+genre: "EDM",
+image: "images/swedish-housemafia.jpg",
+spotify: "https://open.spotify.com/artist/1h6Cn3P4NGzXbaXidqURXs",
+youtube: "https://www.youtube.com/@swedishhousemafia",
+songs: [
+"Don't You Worry Child",
+"Moth To A Flame",
+"Save The World"
+],
+similar: [
+"Avicii",
+"Alesso",
+"Martin Garrix"
+]
+},
+
+{
+name: "Alesso",
+genre: "EDM",
+image: "images/ales-so.jpg",
+spotify: "https://open.spotify.com/artist/4gzpq5DPGxSnKTe4SA8HAU",
+youtube: "https://www.youtube.com/@Alesso",
+songs: [
+"Heroes",
+"If I Lose Myself",
+"Words"
+],
+similar: [
+"Avicii",
+"Martin Garrix",
+"Tiësto"
+]
+},
+
+{
+name: "Fall Out Boy",
+genre: "Rock",
+image: "images/fallout-boy.jpg",
+spotify: "https://open.spotify.com/artist/4UXqAaa6dQYAk18Lv7PEgX",
+youtube: "https://www.youtube.com/@falloutboy",
+songs: [
+"Centuries",
+"Thnks Fr Th Mmrs",
+"Uma Thurman"
+],
+similar: [
+"Panic! At The Disco",
+"Green Day",
+"My Chemical Romance"
+]
+},
+
+{
+name: "Panic! At The Disco",
+genre: "Rock",
+image: "images/panic-atthedisco.jpg",
+spotify: "https://open.spotify.com/artist/20JZFwl6HVl6yg8a4H3ZqK",
+youtube: "https://www.youtube.com/@panicatthedisco",
+songs: [
+"High Hopes",
+"I Write Sins Not Tragedies",
+"Death Of A Bachelor"
+],
+similar: [
+"Fall Out Boy",
+"Paramore",
+"My Chemical Romance"
+]
+},
+
+{
+name: "Paramore",
+genre: "Rock",
+image: "images/para-more.jpg",
+spotify: "https://open.spotify.com/artist/74XFHRwlV6OrjEM0A2NCMF",
+youtube: "https://www.youtube.com/@paramore",
+songs: [
+"Still Into You",
+"Ain't It Fun",
+"Hard Times"
+],
+similar: [
+"Fall Out Boy",
+"Hayley Williams",
+"Panic! At The Disco"
+]
+},
+
+{
+name: "My Chemical Romance",
+genre: "Rock",
+image: "images/my-chemicalromance.jpg",
+spotify: "https://open.spotify.com/artist/7FBcuc1gsnv6Y1nwFtNRCb",
+youtube: "https://www.youtube.com/@MyChemicalRomance",
+songs: [
+"Welcome To The Black Parade",
+"Teenagers",
+"Helena"
+],
+similar: [
+"Fall Out Boy",
+"Paramore",
+"Panic! At The Disco"
+]
+},
+{
+name: "Rihanna",
+genre: "Pop",
+image: "images/ri-hanna.jpg",
+spotify: "https://open.spotify.com/artist/5pKCCKE2ajJHZ9KAiaK11H",
+youtube: "https://www.youtube.com/@rihanna",
+songs: [
+"Diamonds",
+"Umbrella",
+"We Found Love"
+],
+similar: [
+"Beyoncé",
+"Shakira",
+"Ariana Grande"
+]
+},
+
+{
+name: "Beyoncé",
+genre: "Pop",
+image: "images/beyo-nce.jpg",
+spotify: "https://open.spotify.com/artist/6vWDO969PvNqNYHIOW5v0m",
+youtube: "https://www.youtube.com/@Beyonce",
+songs: [
+"HALO",
+"CUFF IT",
+"Single Ladies"
+],
+similar: [
+"Rihanna",
+"Alicia Keys",
+"Jennifer Lopez"
+]
+},
+
+{
+name: "Jennifer Lopez",
+genre: "Pop",
+image: "images/jennifer-lopez.jpg",
+spotify: "https://open.spotify.com/artist/2DlGxzQSjYe5N6G9nkYghR",
+youtube: "https://www.youtube.com/@JenniferLopez",
+songs: [
+"On The Floor",
+"Let's Get Loud",
+"Ain't Your Mama"
+],
+similar: [
+"Shakira",
+"Rihanna",
+"Karol G"
+]
+},
+
+{
+name: "Camila Cabello",
+genre: "Pop",
+image: "images/camila-cabello.jpg",
+spotify: "https://open.spotify.com/artist/4nDoRrQiYLoBzwC5BhVJzF",
+youtube: "https://www.youtube.com/@CamilaCabello",
+songs: [
+"Havana",
+"Señorita",
+"Liar"
+],
+similar: [
+"Selena Gomez",
+"Dua Lipa",
+"Shawn Mendes"
+]
+},
+
+{
+name: "Halsey",
+genre: "Pop",
+image: "images/hal-sey.jpg",
+spotify: "https://open.spotify.com/artist/26VFTg2z8YR0cCuwLzESi2",
+youtube: "https://www.youtube.com/@halsey",
+songs: [
+"Without Me",
+"Closer",
+"Bad At Love"
+],
+similar: [
+"Lana Del Rey",
+"Lorde",
+"Miley Cyrus"
+]
+},
+
+{
+name: "Miley Cyrus",
+genre: "Pop",
+image: "images/miley-cyrus.jpg",
+spotify: "https://open.spotify.com/artist/5YGY8feqx7naU7z4HrwZM6",
+youtube: "https://www.youtube.com/@MileyCyrus",
+songs: [
+"Flowers",
+"Wrecking Ball",
+"Party In The U.S.A."
+],
+similar: [
+"Halsey",
+"Selena Gomez",
+"Demi Lovato"
+]
+},
+
+{
+name: "Demi Lovato",
+genre: "Pop",
+image: "images/demi-lovato.jpg",
+spotify: "https://open.spotify.com/artist/6S2OmqARrzebs0tKUEyXyp",
+youtube: "https://www.youtube.com/@DemiLovato",
+songs: [
+"Cool For The Summer",
+"Heart Attack",
+"Sorry Not Sorry"
+],
+similar: [
+"Selena Gomez",
+"Miley Cyrus",
+"Ariana Grande"
+]
+},
+
+{
+name: "Katy Perry",
+genre: "Pop",
+image: "images/katy-perry.jpg",
+spotify: "https://open.spotify.com/artist/6jJ0s89eD6GaHleKKya26X",
+youtube: "https://www.youtube.com/@KatyPerry",
+songs: [
+"Roar",
+"Firework",
+"Dark Horse"
+],
+similar: [
+"Taylor Swift",
+"Rihanna",
+"Lady Gaga"
+]
+},
+
+{
+name: "Lady Gaga",
+genre: "Pop",
+image: "images/lady-gaga.jpg",
+spotify: "https://open.spotify.com/artist/1HY2Jd0NmPuamShAr6KMms",
+youtube: "https://www.youtube.com/@LadyGaga",
+songs: [
+"Poker Face",
+"Bad Romance",
+"Shallow"
+],
+similar: [
+"Katy Perry",
+"Ariana Grande",
+"Rihanna"
+]
+},
+
+{
+name: "The Chainsmokers",
+genre: "EDM",
+image: "images/the-chainsmokers.jpg",
+spotify: "https://open.spotify.com/artist/69GGBxA162lTqCwzJG5jLp",
+youtube: "https://www.youtube.com/@TheChainsmokers",
+songs: [
+"Closer",
+"Something Just Like This",
+"Paris"
+],
+similar: [
+"Marshmello",
+"Kygo",
+"Calvin Harris"
+]
+},
+
+{
+name: "Zedd",
+genre: "EDM",
+image: "images/ze-dd.jpg",
+spotify: "https://open.spotify.com/artist/2qxJFvFYMEDqd7ui6kSAcq",
+youtube: "https://www.youtube.com/@Zedd",
+songs: [
+"Clarity",
+"The Middle",
+"Stay"
+],
+similar: [
+"Martin Garrix",
+"Alesso",
+"Tiësto"
+]
+},
+{
+name: "Pitbull",
+genre: "Pop",
+image: "images/pit-bull.jpg",
+spotify: "https://open.spotify.com/artist/0TnOYISbd1XYRBk9myaseg",
+youtube: "https://www.youtube.com/@Pitbull",
+songs: [
+"Timber",
+"Give Me Everything",
+"Hotel Room Service"
+],
+similar: [
+"Flo Rida",
+"Jennifer Lopez",
+"Enrique Iglesias"
+]
+},
+
+{
+name: "Flo Rida",
+genre: "Pop",
+image: "images/florida.jpg",
+spotify: "https://open.spotify.com/artist/0jnsk9HBra6NMjO2oANoPY",
+youtube: "https://www.youtube.com/@OfficialFlo",
+songs: [
+"Low",
+"Whistle",
+"Good Feeling"
+],
+similar: [
+"Pitbull",
+"Taio Cruz",
+"Jason Derulo"
+]
+},
+
+{
+name: "Jason Derulo",
+genre: "Pop",
+image: "images/jason-derulo.jpg",
+spotify: "https://open.spotify.com/artist/07YZf4WDAMNwqr4jfgOZ8y",
+youtube: "https://www.youtube.com/@JasonDerulo",
+songs: [
+"Want To Want Me",
+"Talk Dirty",
+"Savage Love"
+],
+similar: [
+"Flo Rida",
+"Pitbull",
+"Sean Paul"
+]
+},
+
+{
+name: "Sean Paul",
+genre: "Pop",
+image: "images/sean-paul.jpg",
+spotify: "https://open.spotify.com/artist/3Isy6kedDrgPYoTS1dazA9",
+youtube: "https://www.youtube.com/@duttypaul",
+songs: [
+"Temperature",
+"No Lie",
+"Get Busy"
+],
+similar: [
+"Jason Derulo",
+"Pitbull",
+"Shaggy"
+]
+},
+
+{
+name: "The Kid LAROI",
+genre: "Pop",
+image: "images/thekid-laroi.jpg",
+spotify: "https://open.spotify.com/artist/2tIP7SsRs7vjIcLrU85W8J",
+youtube: "https://www.youtube.com/@TheKidLAROI",
+songs: [
+"STAY",
+"WITHOUT YOU",
+"GIRLS"
+],
+similar: [
+"Justin Bieber",
+"Post Malone",
+"Juice WRLD"
+]
+},
+
+{
+name: "Gunna",
+genre: "Rap",
+image: "images/gun-na.jpg",
+spotify: "https://open.spotify.com/artist/2hlmm7s2ICUX0LVIhVFlZQ",
+youtube: "https://www.youtube.com/@gunna",
+songs: [
+"fukumean",
+"Banking On Me",
+"pushin P"
+],
+similar: [
+"Lil Baby",
+"Future",
+"Young Thug"
+]
+},
+
+{
+name: "Young Thug",
+genre: "Rap",
+image: "images/young-thug.jpg",
+spotify: "https://open.spotify.com/artist/50co4Is1HCEo8bhOyUWKpn",
+youtube: "https://www.youtube.com/@YoungThug",
+songs: [
+"Hot",
+"Digits",
+"Relationship"
+],
+similar: [
+"Gunna",
+"Future",
+"Lil Baby"
+]
+},
+
+{
+name: "Lil Uzi Vert",
+genre: "Rap",
+image: "images/liluzi-vert.jpg",
+spotify: "https://open.spotify.com/artist/4O15NlyKLIASxsJ0PrXPfz",
+youtube: "https://www.youtube.com/@LILUZIVERT",
+songs: [
+"XO TOUR Llif3",
+"Just Wanna Rock",
+"20 Min"
+],
+similar: [
+"Juice WRLD",
+"Trippie Redd",
+"Playboi Carti"
+]
+},
+
+{
+name: "Playboi Carti",
+genre: "Rap",
+image: "images/playboi-carti.jpg",
+spotify: "https://open.spotify.com/artist/699OTQXzgjhIYAHMy9RyPD",
+youtube: "https://www.youtube.com/@playboicarti",
+songs: [
+"Sky",
+"Magnolia",
+"FE!N"
+],
+similar: [
+"Lil Uzi Vert",
+"Ken Carson",
+"Destroy Lonely"
+]
+},
+
+{
+name: "The Script",
+genre: "Rock",
+image: "images/the-script.jpg",
+spotify: "https://open.spotify.com/artist/3AQRLZ9PuTAozP28Skbq8V",
+youtube: "https://www.youtube.com/@thescript",
+songs: [
+"Hall Of Fame",
+"Breakeven",
+"The Man Who Can't Be Moved"
+],
+similar: [
+"OneRepublic",
+"Keane",
+"Snow Patrol"
+]
+},
+
+{
+name: "Keane",
+genre: "Rock",
+image: "images/kea-ne.jpg",
+spotify: "https://open.spotify.com/artist/53A0W3U0s8diEn9RhXQhVz",
+youtube: "https://www.youtube.com/@KeaneMusic",
+songs: [
+"Somewhere Only We Know",
+"Everybody's Changing",
+"Bedshaped"
+],
+similar: [
+"Coldplay",
+"The Script",
+"Snow Patrol"
+]
+},
+
+{
+name: "Snow Patrol",
+genre: "Rock",
+image: "images/snow-patrol.jpg",
+spotify: "https://open.spotify.com/artist/4e5V1Q2dKCzbLVMQ8qbTn6",
+youtube: "https://www.youtube.com/@SnowPatrol",
+songs: [
+"Chasing Cars",
+"Run",
+"Open Your Eyes"
+],
+similar: [
+"Keane",
+"Coldplay",
+"The Script"
+]
+},
+{
+name: "Becky G",
+genre: "Latin",
+image: "images/becky-g.jpg",
+spotify: "https://open.spotify.com/artist/20gsENnposVs2I4rQ5kvrf",
+youtube: "https://www.youtube.com/@iambeckyg",
+songs: [
+"MAMIII",
+"Shower",
+"SIN PIJAMA"
+],
+similar: [
+"Karol G",
+"Natti Natasha",
+"Shakira"
+]
+},
+
+{
+name: "Maluma",
+genre: "Latin",
+image: "images/ma-luma.jpg",
+spotify: "https://open.spotify.com/artist/1r4hJ1h58CWwUQe3MxPuau",
+youtube: "https://www.youtube.com/@MalumaOfficial",
+songs: [
+"Hawái",
+"Felices los 4",
+"Corazón"
+],
+similar: [
+"Bad Bunny",
+"J Balvin",
+"Karol G"
+]
+},
+
+{
+name: "Rauw Alejandro",
+genre: "Latin",
+image: "images/rauw-alejandro.jpg",
+spotify: "https://open.spotify.com/artist/1mcTU81TzQhprhouKaTkpq",
+youtube: "https://www.youtube.com/@rauwalejandrotv",
+songs: [
+"Todo De Ti",
+"PUNTO 40",
+"Desesperados"
+],
+similar: [
+"Bad Bunny",
+"J Balvin",
+"Maluma"
+]
+},
+
+{
+name: "Arctic Monkeys",
+genre: "Rock",
+image: "images/arcticmonkeys.jpg",
+spotify: "https://open.spotify.com/artist/7Ln80lUS6He07XvHI8qqHH",
+youtube: "https://www.youtube.com/@ArcticMonkeys",
+songs: [
+"505",
+"I Wanna Be Yours",
+"Do I Wanna Know?"
+],
+similar: [
+"The Neighbourhood",
+"The Strokes",
+"Cage The Elephant"
+]
+},
+
+{
+name: "The Neighbourhood",
+genre: "Rock",
+image: "images/the-neighbourhood.jpg",
+spotify: "https://open.spotify.com/artist/77SW9BnxLY8rJ0RciFqkHh",
+youtube: "https://www.youtube.com/@thenbhd",
+songs: [
+"Sweater Weather",
+"Daddy Issues",
+"Softcore"
+],
+similar: [
+"Arctic Monkeys",
+"Chase Atlantic",
+"The 1975"
+]
+},
+
+{
+name: "The 1975",
+genre: "Rock",
+image: "images/the-1975.jpg",
+spotify: "https://open.spotify.com/artist/3mIj9lX2MWuHmhNCA7LSCW",
+youtube: "https://www.youtube.com/@the1975",
+songs: [
+"About You",
+"Somebody Else",
+"It's Not Living"
+],
+similar: [
+"The Neighbourhood",
+"Arctic Monkeys",
+"The Japanese House"
+]
+},
+
+{
+name: "Chase Atlantic",
+genre: "Rock",
+image: "images/chase-atlantic.jpg",
+spotify: "https://open.spotify.com/artist/7cYEt1pqMgXJdq00hAwVpT",
+youtube: "https://www.youtube.com/@ChaseAtlantic",
+songs: [
+"Swim",
+"Friends",
+"Into It"
+],
+similar: [
+"The Neighbourhood",
+"The 1975",
+"Arctic Monkeys"
+]
+},
+
+{
+name: "Melanie Martinez",
+genre: "Pop",
+image: "images/melanie-martinez.jpg",
+spotify: "https://open.spotify.com/artist/63yrD80RY3RNEM2YDpUpO8",
+youtube: "https://www.youtube.com/@MelanieMartinez",
+songs: [
+"Play Date",
+"Pacify Her",
+"Void"
+],
+similar: [
+"Conan Gray",
+"Mitski",
+"Billie Eilish"
+]
+},
+
+{
+name: "TV Girl",
+genre: "Indie",
+image: "images/tv-girl.jpg",
+spotify: "https://open.spotify.com/artist/0Y6dVaC9DZtPNH4591M42W",
+youtube: "https://www.youtube.com/@TVGirl",
+songs: [
+"Lovers Rock",
+"Not Allowed",
+"Blue Hair"
+],
+similar: [
+"Clairo",
+"Beabadoobee",
+"Mitski"
+]
+},
+
+{
+name: "Cigarettes After Sex",
+genre: "Indie",
+image: "images/cigarettes-aftersex.jpg",
+spotify: "https://open.spotify.com/artist/1QAJqy2dA3ihHBFIHRphZj",
+youtube: "https://www.youtube.com/@CigarettesAfterSex",
+songs: [
+"Apocalypse",
+"K.",
+"Heavenly"
+],
+similar: [
+"Joji",
+"TV Girl",
+"Beach House"
+]
+},
+
+{
+name: "Lil Tecca",
+genre: "Rap",
+image: "images/lil-tecca.jpg",
+spotify: "https://open.spotify.com/artist/4Ga1P7PMIsmqEZqhYZQgDo",
+youtube: "https://www.youtube.com/@LilTecca",
+songs: [
+"Ransom",
+"500lbs",
+"Did It Again"
+],
+similar: [
+"Lil Tjay",
+"Polo G",
+"Lil Mosey"
+]
+},
+
+{
+name: "Polo G",
+genre: "Rap",
+image: "images/polo-g.jpg",
+spotify: "https://open.spotify.com/artist/6AgTAQt8XS6jRWi4sX7w49",
+youtube: "https://www.youtube.com/@PoloG",
+songs: [
+"Rapstar",
+"Martin & Gina",
+"Pop Out"
+],
+similar: [
+"Lil Baby",
+"Lil Tjay",
+"Lil Tecca"
+]
+},
+
+{
+name: "Lil Tjay",
+genre: "Rap",
+image: "images/lil-tjay.jpg",
+spotify: "https://open.spotify.com/artist/6jGMq4yGs7aQzuGsMgVgZR",
+youtube: "https://www.youtube.com/@LilTjay",
+songs: [
+"Calling My Phone",
+"Brothers",
+"Resume"
+],
+similar: [
+"Polo G",
+"Lil Tecca",
+"A Boogie Wit Da Hoodie"
+]
+},
+
+{
+name: "Peso Pluma",
+genre: "Latin",
+image: "images/peso-pluma.jpg",
+spotify: "https://open.spotify.com/artist/12GqGscKJx3aE4t07u7eVZ",
+youtube: "https://www.youtube.com/@PesoPluma",
+songs: [
+"LADY GAGA",
+"EL AZUL",
+"PRC"
+],
+similar: [
+"Bad Bunny",
+"Natanael Cano",
+"Junior H"
+]
+},
+
+{
+name: "Alicia Keys",
+genre: "R&B",
+image: "images/aliciakeys.jpg",
+spotify: "https://open.spotify.com/artist/3DiDSECUqqY1AuBP8qtaIa",
+youtube: "https://www.youtube.com/@aliciakeys",
+songs: [
+"No One",
+"Girl On Fire",
+"If I Ain't Got You"
+],
+similar: [
+"Beyoncé",
+"John Legend",
+"SZA"
+]
+},
+
+{
+name: "John Legend",
+genre: "R&B",
+image: "images/johnlegend.jpg",
+spotify: "https://open.spotify.com/artist/5y2Xq6xcjJb2jVM54GHK3t",
+youtube: "https://www.youtube.com/@johnlegend",
+songs: [
+"All Of Me",
+"Ordinary People",
+"Tonight"
+],
+similar: [
+"Alicia Keys",
+"Sam Smith",
+"H.E.R."
+]
+},
+
+{
+name: "H.E.R.",
+genre: "R&B",
+image: "images/her.jpg",
+spotify: "https://open.spotify.com/artist/5WUlDfRSoLAfcVSX1WnrxN",
+youtube: "https://www.youtube.com/@HERMusic",
+songs: [
+"Damage",
+"Focus",
+"Best Part"
+],
+similar: [
+"SZA",
+"John Legend",
+"Summer Walker"
+]
+},
+
+{
+name: "Summer Walker",
+genre: "R&B",
+image: "images/summerwalker.jpg",
+spotify: "https://open.spotify.com/artist/57LYzLEk2LcFghVwuWbcuS",
+youtube: "https://www.youtube.com/@SummerWalker",
+songs: [
+"Girls Need Love",
+"Playing Games",
+"Come Thru"
+],
+similar: [
+"SZA",
+"H.E.R.",
+"Jhene Aiko"
+]
+},
+
+{
+name: "Jhene Aiko",
+genre: "R&B",
+image: "images/jheneaiko.jpg",
+spotify: "https://open.spotify.com/artist/5ZS223C6JyBfXasXxrRqOk",
+youtube: "https://www.youtube.com/@JheneAiko",
+songs: [
+"The Worst",
+"Sativa",
+"While We're Young"
+],
+similar: [
+"SZA",
+"Summer Walker",
+"H.E.R."
+]
+},
+
+{
+name: "Benson Boone",
+genre: "Pop",
+image: "images/bensonboone.jpg",
+spotify: "https://open.spotify.com/artist/22wbnEMDvgVIAGdFeek6ET",
+youtube: "https://www.youtube.com/@BensonBoone",
+songs: [
+"Beautiful Things",
+"Slow It Down",
+"In The Stars"
+],
+similar: [
+"Dean Lewis",
+"Lewis Capaldi",
+"Tate McRae"
+]
+},
+
+{
+name: "Teddy Swims",
+genre: "Pop",
+image: "images/teddyswims.jpg",
+spotify: "https://open.spotify.com/artist/33qOK5uJ8AR2xuQQAhHump",
+youtube: "https://www.youtube.com/@TeddySwims",
+songs: [
+"Lose Control",
+"The Door",
+"Hammer To The Heart"
+],
+similar: [
+"Sam Smith",
+"John Legend",
+"Benson Boone"
+]
+},
+
+{
+name: "Olly Alexander",
+genre: "Pop",
+image: "images/ollyalexander.jpg",
+spotify: "https://open.spotify.com/artist/4HvLDe4t9P8hm9Jw0RaqpY",
+youtube: "https://www.youtube.com/@yearsandyears",
+songs: [
+"King",
+"Desire",
+"Starstruck"
+],
+similar: [
+"Troye Sivan",
+"Lauv",
+"Conan Gray"
+]
+},
+
+{
+name: "Beach House",
+genre: "Indie",
+image: "images/beachhouse.jpg",
+spotify: "https://open.spotify.com/artist/56ZTgzPBDge0OvCGgMO3OY",
+youtube: "https://www.youtube.com/@BeachHouseVideoZone",
+songs: [
+"Space Song",
+"Myth",
+"Lazuli"
+],
+similar: [
+"Cigarettes After Sex",
+"Clairo",
+"TV Girl"
+]
+},
+
+{
+name: "Japanese House",
+genre: "Indie",
+image: "images/japanesehouse.jpg",
+spotify: "https://open.spotify.com/artist/3IunaFjvNKj98JW89JYv9u",
+youtube: "https://www.youtube.com/@TheJapaneseHouse",
+songs: [
+"Touching Yourself",
+"Sunshine Baby",
+"Sad To Breathe"
+],
+similar: [
+"The 1975",
+"Clairo",
+"Beabadoobee"
+]
+},
+
+{
+name: "Lisa",
+genre: "K-Pop",
+image: "images/lisa.jpg",
+spotify: "https://open.spotify.com/artist/27ZYyKMnRzZmFpami7ql3a",
+youtube: "https://www.youtube.com/@lalalalisa_m",
+songs: [
+"ROCKSTAR",
+"MONEY",
+"LALISA"
+],
+similar: [
+"Jennie",
+"Rosé",
+"Jisoo"
+]
+},
+
+{
+name: "Jennie",
+genre: "K-Pop",
+image: "images/jennie.jpg",
+spotify: "https://open.spotify.com/artist/250b0Wlc5Vk0CoUsaCY84M",
+youtube: "https://www.youtube.com/@JENNIERUBYJANE",
+songs: [
+"Mantra",
+"SOLO",
+"You & Me"
+],
+similar: [
+"Lisa",
+"Rosé",
+"Jisoo"
+]
+},
+
+{
+name: "Jisoo",
+genre: "K-Pop",
+image: "images/jisoo.jpg",
+spotify: "https://open.spotify.com/artist/6UZ0ba50XreR4TM8u322gs",
+youtube: "https://www.youtube.com/@officialBLISSOO",
+songs: [
+"FLOWER",
+"earthquake",
+"Your Love"
+],
+similar: [
+"Rosé",
+"Lisa",
+"Jennie"
+]
+},
+
+{
+name: "IVE",
+genre: "K-Pop",
+image: "images/ive.jpg",
+spotify: "https://open.spotify.com/artist/6RHTUrRF63xao58xh9FXYJ",
+youtube: "https://www.youtube.com/@IVEstarship",
+songs: [
+"I AM",
+"LOVE DIVE",
+"After LIKE"
+],
+similar: [
+"NewJeans",
+"aespa",
+"LE SSERAFIM"
+]
+},
+
+{
+name: "KATSEYE",
+genre: "Pop",
+image: "images/katseye.jpg",
+spotify: "https://open.spotify.com/artist/4YRxDV8wJFPHPTeXepOstw",
+youtube: "https://www.youtube.com/@katseyeworld",
+songs: [
+"Touch",
+"Gnarly",
+"Debut"
+],
+similar: [
+"ILLIT",
+"NewJeans",
+"LE SSERAFIM"
+]
+},
+
+{
+name: "Adéla",
+genre: "Pop",
+image: "images/adela.jpg",
+spotify: "",
+youtube: "",
+songs: [
+"Tvoje skladba 1",
+"Tvoje skladba 2",
+"Tvoje skladba 3"
+],
+similar: [
+"Olivia Rodrigo",
+"Sabrina Carpenter",
+"Taylor Swift"
+]
+},
+
+{
+name: "ILLIT",
+genre: "K-Pop",
+image: "images/illit.jpg",
+spotify: "https://open.spotify.com/artist/36cgvBn0aadzOijnjjwqMN",
+youtube: "https://www.youtube.com/@ILLIT_official",
+songs: [
+"Magnetic",
+"Cherish",
+"Tick-Tack"
+],
+similar: [
+"KATSEYE",
+"NewJeans",
+"IVE"
+]
+},
+
+{
+name: "LE SSERAFIM",
+genre: "K-Pop",
+image: "images/lesserafim.jpg",
+spotify: "https://open.spotify.com/artist/4SpbR6yFEvexJuaBpgAU5p",
+youtube: "https://www.youtube.com/@LESSERAFIM_official",
+songs: [
+"ANTIFRAGILE",
+"EASY",
+"Perfect Night"
+],
+similar: [
+"IVE",
+"aespa",
+"ILLIT"
+]
+},
+
+{
+name: "Cortis",
+genre: "K-Pop",
+image: "images/cortis.jpg",
+spotify: "https://open.spotify.com/artist/1ebt9HnXdyYA6KgLXr1n4P",
+youtube: "https://www.youtube.com/@cortis_bighit",
+songs: [
+"GO!",
+"FaSHioN",
+"REDRED"
+],
+similar: [
+"Stray Kids",
+"ATEEZ",
+"ENHYPEN"
+]
+},
+
+{
+name: "Travis Scott",
+genre: "Rap",
+image: "images/travis-scott.jpg",
+spotify: "https://open.spotify.com/artist/0Y5tJX1MQlPlqiwlOH1tJY",
+youtube: "https://www.youtube.com/@TravisScottXX",
+songs: [
+"FE!N",
+"SICKO MODE",
+"goosebumps"
+],
+similar: [
+"Drake",
+"Future",
+"21 Savage"
+]
+},
+
+{
+name: "Sombr",
+genre: "Indie",
+image: "images/sombr.jpg",
+spotify: "https://open.spotify.com/artist/4G9wSdX0klmoHfjm9i6DLd",
+youtube: "https://www.youtube.com/@sombrmusic",
+songs: [
+"back to friends",
+"would've been you",
+"caroline"
+],
+similar: [
+"d4vd",
+"Joji",
+"Keshi"
+]
+},
+
+{
+name: "Michael Jackson",
+genre: "Pop",
+image: "images/michaeljackson.jpg",
+spotify: "https://open.spotify.com/artist/3fMbdgg4jU18AjLCKBhRSm",
+youtube: "https://www.youtube.com/@michaeljackson",
+songs: [
+"Billie Jean",
+"Thriller",
+"Beat It"
+],
+similar: [
+"Prince",
+"Whitney Houston",
+"Stevie Wonder"
+]
+},
+
+{
+name: "SEVENTEEN",
+genre: "K-Pop",
+image: "images/seventeen.jpg",
+spotify: "https://open.spotify.com/artist/7nqOGRxlXj7N2JYbgNEjYH",
+youtube: "https://www.youtube.com/@pledis17",
+songs: [
+"Super",
+"MAESTRO",
+"Very Nice"
+],
+similar: [
+"BTS",
+"TXT",
+"ENHYPEN"
+]
+},
+
+{
+name: "AC/DC",
+genre: "Rock",
+image: "images/acdc.jpg",
+spotify: "https://open.spotify.com/artist/711MCceyCBcFnzjGY4Q7Un",
+youtube: "https://www.youtube.com/@acdc",
+songs: [
+"Thunderstruck",
+"Back In Black",
+"Highway To Hell"
+],
+similar: [
+"Queen",
+"Metallica",
+"Guns N' Roses"
+]
+},
+
+{
+name: "d4vd",
+genre: "Indie",
+image: "images/d4vd.jpg",
+spotify: "https://open.spotify.com/artist/5y8tKLUfMvliMe8IKamR32",
+youtube: "https://www.youtube.com/@d4vddd",
+songs: [
+"Romantic Homicide",
+"Here With Me",
+"Feel It"
+],
+similar: [
+"Joji",
+"Keshi",
+"Cigarettes After Sex"
+]
+},
+
+{
+name: "Justin Bieber",
+genre: "Pop",
+image: "images/justin-bieber.jpg",
+spotify: "https://open.spotify.com/artist/1uNFoZAHBGtllmzznpCI3s",
+youtube: "https://www.youtube.com/@JustinBieber",
+songs: [
+"Sorry",
+"Peaches",
+"Love Yourself"
+],
+similar: [
+"The Kid LAROI",
+"Shawn Mendes",
+"Charlie Puth"
+]
+},
+
+{
+name: "BABYMONSTER",
+genre: "K-Pop",
+image: "images/babymonster.jpg",
+spotify: "https://open.spotify.com/artist/1SIocsqdEefUTE6XKGUiVS",
+youtube: "https://www.youtube.com/@BABYMONSTER",
+songs: [
+"DRIP",
+"SHEESH",
+"FOREVER"
+],
+similar: [
+"BLACKPINK",
+"IVE",
+"aespa"
+]
+},
+
+{
+name: "ZEROBASEONE",
+genre: "K-Pop",
+image: "images/zerobaseone.jpg",
+spotify: "https://open.spotify.com/artist/7cjg7EkeZy3OI5o9Qthc6n",
+youtube: "https://www.youtube.com/@ZB1_official",
+songs: [
+"In Bloom",
+"CRUSH",
+"GOOD SO BAD"
+],
+similar: [
+"TXT",
+"ENHYPEN",
+"BTS"
+]
+},
+
+{
+name: "A Boogie Wit Da Hoodie",
+genre: "Rap",
+image: "images/aboogie.jpg",
+spotify: "https://open.spotify.com/artist/31W5EY0aAly4Qieq6OFu6I",
+youtube: "https://www.youtube.com/@ABoogieWitDaHoodie",
+songs: [
+"Drowning",
+"Look Back At It",
+"Secrets"
+],
+similar: [
+"Lil Tjay",
+"Polo G",
+"Lil Baby"
+]
+},
+
+{
+name: "Trippie Redd",
+genre: "Rap",
+image: "images/trippieredd.jpg",
+spotify: "https://open.spotify.com/artist/6Xgp2XMz1fhVYe7i6yNAax",
+youtube: "https://www.youtube.com/@TrippieRedd",
+songs: [
+"Miss The Rage",
+"Love Scars",
+"Taking A Walk"
+],
+similar: [
+"Juice WRLD",
+"XXXTENTACION",
+"Lil Uzi Vert"
+]
+},
+
+{
+name: "The Score",
+genre: "Rock",
+image: "images/thescore.jpg",
+spotify: "https://open.spotify.com/artist/2q3GG88dVwuQPF4FmySr9I",
+youtube: "https://www.youtube.com/@TheScoreMusic",
+songs: [
+"Unstoppable",
+"Legend",
+"Born For This"
+],
+similar: [
+"Imagine Dragons",
+"OneRepublic",
+"X Ambassadors"
+]
+},
+
+{
+name: "X Ambassadors",
+genre: "Rock",
+image: "images/xambassadors.jpg",
+spotify: "https://open.spotify.com/artist/3NPpFNZtSTHheNBaWC82rB",
+youtube: "https://www.youtube.com/@XAmbassadors",
+songs: [
+"Renegades",
+"Unsteady",
+"Boom"
+],
+similar: [
+"The Score",
+"Imagine Dragons",
+"OneRepublic"
+]
+},
+
+{
+name: "Sam Smith",
+genre: "Pop",
+image: "images/sam-smith.jpg",
+spotify: "https://open.spotify.com/artist/2wY79sveU1sp5g7SokKOiI",
+youtube: "https://www.youtube.com/@samsmith",
+songs: [
+"Stay With Me",
+"Unholy",
+"I'm Not The Only One"
+],
+similar: [
+"Lewis Capaldi",
+"Adele",
+"Ed Sheeran"
+]
+},
+
+{
+name: "Adele",
+genre: "Pop",
+image: "images/adele.jpg",
+spotify: "https://open.spotify.com/artist/4dpARuHxo51G3z768sgnrY",
+youtube: "https://www.youtube.com/@Adele",
+songs: [
+"Hello",
+"Easy On Me",
+"Rolling In The Deep"
+],
+similar: [
+"Sam Smith",
+"Ed Sheeran",
+"Lewis Capaldi"
+]
+},
+
+{
+name: "Troye Sivan",
+genre: "Pop",
+image: "images/troye-sivan.jpg",
+spotify: "https://open.spotify.com/artist/3WGpXCj9YhhfX11TToZcXP",
+youtube: "https://www.youtube.com/@troyesivan",
+songs: [
+"Rush",
+"Youth",
+"Angel Baby"
+],
+similar: [
+"Lauv",
+"Conan Gray",
+"Alec Benjamin"
+]
+},
+
+{
+name: "Joji",
+genre: "Indie",
+image: "images/joji.jpg",
+spotify: "https://open.spotify.com/artist/3MZsBdqDrRTJihTHQrO6Dq",
+youtube: "https://www.youtube.com/@jojimusic",
+songs: [
+"Glimpse of Us",
+"SLOW DANCING IN THE DARK",
+"Sanctuary"
+],
+similar: [
+"Keshi",
+"Rich Brian",
+"Frank Ocean"
+]
+},
+
+{
+name: "Keshi",
+genre: "Indie",
+image: "images/keshi.jpg",
+spotify: "https://open.spotify.com/artist/3pc0bOVB5whxmD50W79wwO",
+youtube: "https://www.youtube.com/@keshi",
+songs: [
+"LIMBO",
+"UNDERSTAND",
+"drunk"
+],
+similar: [
+"Joji",
+"Frank Ocean",
+"NIKI"
+]
+},
+
+{
+name: "NIKI",
+genre: "Indie",
+image: "images/niki.jpg",
+spotify: "https://open.spotify.com/artist/2kxP07DLgs4xlWz8YHlvfh",
+youtube: "https://www.youtube.com/@nikizefanya",
+songs: [
+"Every Summertime",
+"High School in Jakarta",
+"Backburner"
+],
+similar: [
+"Keshi",
+"Joji",
+"Beabadoobee"
+]
+},
+
+{
+name: "Beabadoobee",
+genre: "Indie",
+image: "images/beabadoobee.jpg",
+spotify: "https://open.spotify.com/artist/35l9BRT7MXmM8bv2WDQiyB",
+youtube: "https://www.youtube.com/@beabadoobee",
+songs: [
+"Glue Song",
+"the perfect pair",
+"Coffee"
+],
+similar: [
+"Mitski",
+"NIKI",
+"Clairo"
+]
+},
+
+,,,,,,,,,,,,,,,,,,,,,,,,,
+];
+
+let favorites =
+JSON.parse(
+localStorage.getItem("favorites")
+) || [];
+
+let currentGenre = "all";
+
+function filterGenre(genre){
+
+currentGenre = genre;
+
+document.getElementById(
+"searchInput"
+).value = "";
+
+const profile =
+document.getElementById(
+"profile"
+);
+
+profile.style.display =
+"none";
+
+profile.innerHTML = "";
+
+renderArtists();
+
+}
+
+function renderArtists(){
+
+document.body.dataset.view = "all";
+ 
+const grid =
+document.getElementById(
+"artistsGrid"
+);
+ 
+const search =
+document
+.getElementById("searchInput")
+.value
+.toLowerCase();
+ 
+grid.innerHTML = "";
+ 
+artists
+ 
+.filter(artist => {
+ 
+const genreMatch =
+currentGenre === "all"
+||
+artist.genre === currentGenre;
+ 
+const searchMatch =
+artist.name
+.toLowerCase()
+.includes(search);
+ 
+return genreMatch &&
+searchMatch;
+ 
+})
+ 
+.forEach(artist => {
+ 
+grid.innerHTML += `
+ 
+<div class="card">
+ 
+<img
+src="${artist.image}"
+alt="${artist.name}"
+>
+ 
+<div class="cardContent">
+ 
+<h3>
+${artist.name}
+</h3>
+ 
+<p>
+${artist.genre}
+</p>
+ 
+<button onclick="showProfile('${artist.name}')">
+View Profile
+</button>
+ 
+</div>
+ 
+</div>
+ 
+`;
+ 
+});
+ 
+}
+
+function addFavorite(name){
+
+if(favorites.includes(name)){
+
+favorites =
+favorites.filter(
+item => item !== name
+);
+
+localStorage.setItem(
+"favorites",
+JSON.stringify(favorites)
+);
+
+if(document.body.dataset.view === "favorites"){
+
+document.getElementById(
+"profile"
+).style.display = "none";
+
+document.getElementById(
+"profile"
+).innerHTML = "";
+
+showFavorites();
+
+return;
+
+}
+
+showProfile(name);
+
+return;
+
+}
+
+favorites.push(name);
+
+localStorage.setItem(
+"favorites",
+JSON.stringify(favorites)
+);
+
+showProfile(name);
+
+if(document.body.dataset.view === "favorites"){
+showFavorites();
+}
+
+}
+ 
+function showProfile(name){
+ 
+const artist =
+artists.find(
+a => a.name === name
+);
+ 
+const profile =
+document.getElementById(
+"profile"
+);
+ 
+profile.style.display =
+"block";
+ 
+profile.innerHTML = `
+ 
+<h2>${artist.name}</h2>
+
+<img
+src="${artist.image}"
+alt="${artist.name}"
+style="
+float:right;
+width:280px;
+height:280px;
+object-fit:cover;
+border-radius:20px;
+margin-left:30px;
+margin-bottom:20px;
+box-shadow:0 8px 20px rgba(0,0,0,.15);
+"
+>
+
+<div style="
+flex:1;
+">
+ 
+<br>
+ 
+<strong>Genre:</strong>
+${artist.genre}
+ 
+<br><br>
+ 
+<strong>Top Songs:</strong>
+ 
+<ul>
+
+${artist.songs
+.map(song =>
+
+`<li>
+
+<a
+href="https://www.youtube.com/results?search_query=${encodeURIComponent(artist.name + ' ' + song)}"
+target="_blank"
+style="text-decoration:none;color:#ff4fa0;font-weight:600;">
+
+🎵 ${song}
+
+</a>
+
+</li>`
+
+)
+.join("")
+}
+
+</ul>
+ 
+<br>
+ 
+<strong>Similar Artists:</strong>
+ 
+<ul>
+ 
+${artist.similar
+.map(similar =>
+`<li>${similar}</li>`
+)
+.join("")
+}
+ 
+</ul>
+ 
+<div class="profileLinks">
+ 
+<a
+href="${artist.spotify}"
+target="_blank">
+ 
+🎧 Spotify
+ 
+</a>
+ 
+<a
+href="${artist.youtube}"
+target="_blank">
+ 
+▶ YouTube
+ 
+</a>
+ 
+</div>
+<button onclick="addFavorite('${artist.name}')">
+
+${
+favorites.includes(artist.name)
+
+?
+
+'💔 Odebrat z oblíbených'
+
+:
+
+'❤️ Přidat do oblíbených'
+
+}
+
+</button>
+
+</div>
+
+</div>
+ 
+`;
+ 
+profile.scrollIntoView({
+behavior:"smooth"
+});
+ 
+}
+
+function showFavorites(){
+
+document.getElementById(
+"profile"
+).style.display = "none";
+
+document.getElementById(
+"profile"
+).innerHTML = "";
+
+document.body.dataset.view = "favorites";
+
+const grid =
+document.getElementById(
+"artistsGrid"
+);
+
+grid.innerHTML = "";
+
+favorites.forEach(name => {
+
+const artist =
+artists.find(
+a => a.name === name
+);
+
+console.log(artist);
+
+console.log(name);
+
+if(!artist) return;
+
+grid.innerHTML += `
+
+<div class="card">
+
+<img
+src="${artist.image}"
+alt="${artist.name}"
+>
+
+<div class="cardContent">
+
+<h3>${artist.name}</h3>
+
+<p>${artist.genre}</p>
+
+<button onclick="showProfile('${artist.name}')">
+View Profile
+</button>
+
+</div>
+
+</div>
+
+`;
+
+});
+
+}
+ 
+function randomArtist(){
+ 
+const artist =
+ 
+artists[
+Math.floor(
+Math.random()
+*
+artists.length
+)
+];
+ 
+document
+.getElementById(
+"featuredArtist"
+)
+.innerText =
+artist.name;
+ 
+showProfile(
+artist.name
+);
+ 
+}
+
+function showAuthor(author){
+
+let artistsList = [];
+
+if(author === "nikol"){
+
+artistsList = [
+"BLACKPINK",
+"Stray Kids",
+"Rosé"
+];
+
+}
+
+if(author === "zoe"){
+
+artistsList = [
+"Billie Eilish",
+"Olivia Rodrigo",
+"Sabrina Carpenter"
+];
+
+}
+
+const profile =
+document.getElementById(
+"profile"
+);
+
+profile.style.display = "block";
+
+profile.style.display = "block";
+
+profile.style.display =
+"block";
+
+profile.innerHTML =
+
+`
+<h2>
+⭐ Doporučení autora
+</h2>
+
+`;
+
+console.log("showAuthor funguje");
+console.log(artistsList);
+
+artistsList.forEach(name => {
+
+const artist =
+artists.find(
+a => a.name === name
+);
+
+if(!artist) return;
+
+profile.innerHTML += `
+
+<div style="
+margin-top:20px;
+padding:20px;
+border-radius:20px;
+background:white;
+">
+
+<h3>${artist.name}</h3>
+
+<p>
+${artist.genre}
+</p>
+
+<p>
+
+🎵
+${artist.songs.join(", ")}
+
+</p>
+
+<div class="profileLinks">
+
+<a
+href="${artist.spotify}"
+target="_blank">
+
+🎧 Spotify
+
+</a>
+
+<a
+href="${artist.youtube}"
+target="_blank">
+
+▶ YouTube
+
+</a>
+
+</div>
+
+</div>
+
+`;
+
+});
+
+console.log(profile.innerHTML);
+
+profile.scrollIntoView({
+behavior:"smooth"
+});
+
+} 
+
+document
+.getElementById(
+"searchInput"
+)
+.addEventListener(
+"input",
+() => {
+
+document.getElementById(
+"profile"
+).style.display = "none";
+
+document.getElementById(
+"profile"
+).innerHTML = "";
+
+document
+.getElementById(
+"searchInput"
+)
+.addEventListener(
+"input",
+renderArtists
+);
+
+}
+);
+
+renderArtists();
+
+const profile =
+document.getElementById("profile");
+
+if(
+profile.style.display === "block"
+&&
+!profile.contains(event.target)
+&&
+!event.target.closest(".card")
+){
+
+profile.style.display = "none";
+
+profile.innerHTML = "";
+
+}
+ 
+</script>
+
+ <div class="authors">
+
+<button class="nikolBtn" onclick="showAuthor('nikol')">
+💜 Nikol Kadlubcová
+</button>
+
+<button class="zoeBtn" onclick="showAuthor('zoe')">
+💙 Zoe Burdková
+</button>
+
+</div>
+
+<footer>
+ 
+🎧 FoundMusic
+ 
+<br><br>
+ 
+Created by
+ 
+<strong>
+Nikol Kadlubcová
+</strong>
+ 
+&amp;
+ 
+<strong>
+Zoe Burdková
+</strong>
+ 
+</footer>
+ 
+</body>
+</html>
